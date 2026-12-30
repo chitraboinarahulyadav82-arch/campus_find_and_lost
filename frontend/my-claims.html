@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Claims – CampusFind</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="app-main">
+      <header id="app-topbar" class="topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>My Ownership Claims</h1>
+            <p>Track verification progress for all claims you have submitted (Pending, Under Review, Approved, Rejected).</p>
+          </div>
+          <a href="/submit-claim.html" class="btn btn-primary">+ Submit New Claim</a>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h3>Claim History</h3>
+            <select id="claim-status-filter" class="form-control" style="width:auto;padding:6px 10px;font-size:0.84rem;">
+              <option value="all">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Under Review">Under Review</option>
+              <option value="Approved">Approved</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+          <div class="card-body" id="my-claims-container"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/pages/my-claims.js"></script>
+</body>
+</html>

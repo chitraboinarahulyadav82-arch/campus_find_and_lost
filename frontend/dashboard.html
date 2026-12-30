@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard – CampusFind</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="app-main">
+      <header id="app-topbar" class="topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1 id="welcome-heading">Welcome back!</h1>
+            <p>Track your reported items, active claims, possible matches, and campus notifications.</p>
+          </div>
+          <div class="flex gap-1 flex-wrap">
+            <a href="/report-lost.html" class="btn btn-primary">Report Lost Item</a>
+            <a href="/report-found.html" class="btn btn-accent">Report Found Item</a>
+          </div>
+        </div>
+
+        <section class="kpi-grid" id="dashboard-kpis"></section>
+
+        <div class="grid-main-side">
+          <div class="card">
+            <div class="card-header">
+              <h3>My Recent Reports</h3>
+              <a href="/my-reports.html" class="btn btn-outline btn-sm">View All</a>
+            </div>
+            <div class="card-body" id="recent-reports-box"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>My Recent Claims</h3>
+              <a href="/my-claims.html" class="btn btn-outline btn-sm">View All</a>
+            </div>
+            <div class="card-body" id="recent-claims-box"></div>
+          </div>
+        </div>
+
+        <div class="card mt-3">
+          <div class="card-header">
+            <h3>Latest Found Items on Campus</h3>
+            <a href="/browse.html" class="btn btn-outline btn-sm">Browse All →</a>
+          </div>
+          <div class="card-body">
+            <div id="latest-found-grid" class="items-grid"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/pages/dashboard.js"></script>
+</body>
+</html>

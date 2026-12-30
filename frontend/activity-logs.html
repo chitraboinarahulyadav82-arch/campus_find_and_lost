@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Activity Logs – CampusFind</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="app-main">
+      <header id="app-topbar" class="topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>System Activity &amp; Audit Logs</h1>
+            <p>Full audit trail stored in MongoDB <code>activity_logs</code> plus live server log tails streamed from Node.js <code>logs/</code>.</p>
+          </div>
+        </div>
+
+        <div class="card mb-3">
+          <div class="card-header flex-wrap gap-1">
+            <h3>MongoDB Activity Audit Trail</h3>
+            <div class="flex gap-1 flex-wrap">
+              <input type="text" id="log-search" class="form-control" style="width:200px;padding:6px 10px;font-size:0.84rem;" placeholder="Search action, actor..." />
+              <select id="log-entity" class="form-control" style="width:auto;padding:6px 10px;font-size:0.84rem;">
+                <option value="all">All Entities</option>
+                <option value="auth">Auth</option>
+                <option value="item">Item</option>
+                <option value="claim">Claim</option>
+                <option value="user">User</option>
+                <option value="category">Category</option>
+                <option value="location">Location</option>
+                <option value="system">System</option>
+              </select>
+              <select id="log-severity" class="form-control" style="width:auto;padding:6px 10px;font-size:0.84rem;">
+                <option value="all">All Levels</option>
+                <option value="info">Info</option>
+                <option value="warning">Warning</option>
+                <option value="error">Error</option>
+              </select>
+            </div>
+          </div>
+          <div class="card-body" id="activity-table-box"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header flex-wrap gap-1">
+            <h3>File Stream Log Viewer (<code>logs/access.log</code> &amp; <code>logs/error.log</code>)</h3>
+            <div class="flex gap-1">
+              <button type="button" class="btn btn-outline btn-sm log-tab-btn" data-type="access">Access Log</button>
+              <button type="button" class="btn btn-outline btn-sm log-tab-btn" data-type="error">Error Log</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <pre class="log-terminal" id="server-log-terminal">Click a tab above to stream log entries...</pre>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/pages/activity-logs.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10355F"/>
+      <stop offset="100%" stop-color="#1E74C9"/>
+    </linearGradient>
+    <filter id="s" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#071930" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="640" height="420" fill="url(#g)"/>
+  <circle cx="560" cy="70" r="110" fill="rgba(255,255,255,0.08)"/>
+  <circle cx="90" cy="370" r="130" fill="rgba(255,255,255,0.06)"/>
+  <rect x="210" y="72" width="220" height="190" rx="28" fill="rgba(255,255,255,0.96)" filter="url(#s)"/>
+  <g transform="translate(268, 114)" fill="none" stroke="#0B2545" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4" y="16" width="96" height="72" rx="10"/><circle cx="34" cy="48" r="12"/><path d="M18 74c3-9 29-9 32 0"/><path d="M60 40h28M60 54h22M60 68h18"/>
+  </g>
+  <rect x="44" y="294" width="552" height="86" rx="18" fill="rgba(7,25,48,0.45)"/>
+  <text x="320" y="330" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" fill="#FFFFFF">Student Campus ID Card</text>
+  <text x="320" y="358" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="rgba(255,255,255,0.86)">CampusFind Verified Sample Photo • ID &amp; Cards</text>
+</svg>

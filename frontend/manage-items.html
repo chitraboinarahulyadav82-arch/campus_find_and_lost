@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manage Items – CampusFind</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="app-main">
+      <header id="app-topbar" class="topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Manage Reported Items</h1>
+            <p>Update recovery statuses, remove duplicate or inappropriate reports, and export CSV via Node.js Transform Streams.</p>
+          </div>
+          <button type="button" id="download-csv-btn" class="btn btn-outline">⬇ Export CSV (Stream)</button>
+        </div>
+
+        <div class="card">
+          <div class="card-header flex-wrap gap-1">
+            <h3>All Item Reports</h3>
+            <div class="flex gap-1 flex-wrap">
+              <input type="text" id="item-search" class="form-control" style="width:220px;padding:6px 10px;font-size:0.84rem;" placeholder="Search code, title..." />
+              <select id="item-type-filter" class="form-control" style="width:auto;padding:6px 10px;font-size:0.84rem;">
+                <option value="all">Lost &amp; Found</option>
+                <option value="lost">Lost</option>
+                <option value="found">Found</option>
+              </select>
+              <select id="item-status-filter" class="form-control" style="width:auto;padding:6px 10px;font-size:0.84rem;">
+                <option value="">All Statuses</option>
+                <option value="Lost">Lost</option>
+                <option value="Found">Found</option>
+                <option value="Claim Pending">Claim Pending</option>
+                <option value="Verified">Verified</option>
+                <option value="Recovered">Recovered</option>
+                <option value="Closed">Closed</option>
+              </select>
+            </div>
+          </div>
+          <div class="card-body" id="items-table-box"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/pages/manage-items.js"></script>
+</body>
+</html>

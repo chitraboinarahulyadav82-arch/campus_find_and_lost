@@ -1,0 +1,172 @@
+{
+  "info": {
+    "_postman_id": "campusfind-api-collection-2026",
+    "name": "CampusFind – Lost & Found API",
+    "description": "Complete Postman collection for CampusFind (Backend Development Fundamentals).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" },
+    { "key": "adminToken", "value": "" },
+    { "key": "staffToken", "value": "" },
+    { "key": "createdItemCode", "value": "" },
+    { "key": "createdClaimCode", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Health & Public",
+      "item": [
+        { "name": "Health Check", "request": { "method": "GET", "url": "{{baseUrl}}/health" } },
+        { "name": "Public Landing Overview", "request": { "method": "GET", "url": "{{baseUrl}}/public/overview" } },
+        { "name": "List Categories", "request": { "method": "GET", "url": "{{baseUrl}}/categories" } },
+        { "name": "List Campus Locations", "request": { "method": "GET", "url": "{{baseUrl}}/locations" } }
+      ]
+    },
+    {
+      "name": "2. Authentication",
+      "item": [
+        {
+          "name": "Login Student (sets token)",
+          "event": [{ "listen": "test", "script": { "exec": ["const j = pm.response.json(); if (j.data?.token) pm.collectionVariables.set('token', j.data.token); pm.test('Login 200', () => pm.response.to.have.status(200));"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"aarav.sharma@campusfind.edu\",\n  \"password\": \"Password123\"\n}" },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Login Staff (sets staffToken)",
+          "event": [{ "listen": "test", "script": { "exec": ["const j = pm.response.json(); if (j.data?.token) pm.collectionVariables.set('staffToken', j.data.token);"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"staff@campusfind.edu\",\n  \"password\": \"Password123\"\n}" },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Login Admin (sets adminToken)",
+          "event": [{ "listen": "test", "script": { "exec": ["const j = pm.response.json(); if (j.data?.token) pm.collectionVariables.set('adminToken', j.data.token);"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@campusfind.edu\",\n  \"password\": \"Password123\"\n}" },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Get Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/auth/profile"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Items CRUD & Smart Search",
+      "item": [
+        {
+          "name": "Search Found Items",
+          "request": { "method": "GET", "url": "{{baseUrl}}/items?type=found&search=earbuds&sort=newest&page=1&limit=10" }
+        },
+        {
+          "name": "Create Found Item",
+          "event": [{ "listen": "test", "script": { "exec": ["const j = pm.response.json(); if (j.data?.report_code) pm.collectionVariables.set('createdItemCode', j.data.report_code); pm.test('Created 201', () => pm.response.to.have.status(201));"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"report_type\": \"found\",\n  \"title\": \"Postman Test Umbrella (Navy Blue)\",\n  \"description\": \"Found a compact navy blue umbrella near the main auditorium entrance after the seminar.\",\n  \"category_id\": 6,\n  \"location_id\": 8,\n  \"event_date\": \"2026-12-22\",\n  \"contact_info\": \"aarav.sharma@campusfind.edu\",\n  \"verification_question\": \"What color is the wooden handle strap?\",\n  \"verification_answer\": \"Brown leather strap\"\n}"
+            },
+            "url": "{{baseUrl}}/items"
+          }
+        },
+        {
+          "name": "Get Created Item Details",
+          "request": { "method": "GET", "url": "{{baseUrl}}/items/{{createdItemCode}}" }
+        },
+        {
+          "name": "Check Possible Matches & Duplicates",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"report_type\": \"lost\",\n  \"title\": \"Sony Wireless Earbuds\",\n  \"category_id\": 1,\n  \"location_id\": 1\n}" },
+            "url": "{{baseUrl}}/items/check-matches"
+          }
+        },
+        {
+          "name": "Delete Created Item",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/items/{{createdItemCode}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Claims & Notifications",
+      "item": [
+        {
+          "name": "List Claims (Staff/Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{staffToken}}" }],
+            "url": "{{baseUrl}}/claims"
+          }
+        },
+        {
+          "name": "List Notifications",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/notifications"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Admin & Streams",
+      "item": [
+        {
+          "name": "Admin Dashboard Stats",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/admin/dashboard"
+          }
+        },
+        {
+          "name": "Admin Activity Logs (MongoDB)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/admin/activity?limit=20"
+          }
+        },
+        {
+          "name": "Export Reports CSV (Transform Stream)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/admin/export/reports.csv"
+          }
+        },
+        {
+          "name": "Verify RBAC Blocks Student From Admin Activity (403)",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Student forbidden 403', () => pm.response.to.have.status(403));"] } }],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/admin/activity"
+          }
+        }
+      ]
+    }
+  ]
+}

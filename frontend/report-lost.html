@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report Lost Item – CampusFind</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body data-report-type="lost">
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="app-main">
+      <header id="app-topbar" class="topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Report a Lost Item</h1>
+            <p>Provide accurate details and a photo so CampusFind can check for duplicates and suggest matching found items automatically.</p>
+          </div>
+          <a href="/browse.html" class="btn btn-outline">Browse Found Items First</a>
+        </div>
+
+        <div class="grid-main-side">
+          <div class="card">
+            <div class="card-header">
+              <h3>Lost Item Details</h3>
+              <span class="badge badge-lost">LOST REPORT</span>
+            </div>
+            <div class="card-body">
+              <div id="form-alert" class="hidden"></div>
+              <form id="report-form" enctype="multipart/form-data">
+                <div class="form-grid">
+                  <div class="form-group full">
+                    <label class="form-label" for="title">Item Name <span class="req">*</span></label>
+                    <input type="text" id="title" class="form-control" placeholder="e.g. Black Sony Wireless Earbuds Case" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="category_id">Category <span class="req">*</span></label>
+                    <select id="category_id" class="form-control" required></select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="location_id">Last Seen Location <span class="req">*</span></label>
+                    <select id="location_id" class="form-control" required></select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="event_date">Date Lost <span class="req">*</span></label>
+                    <input type="date" id="event_date" class="form-control" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="specific_spot">Specific Spot / Room</label>
+                    <input type="text" id="specific_spot" class="form-control" placeholder="e.g. 2nd floor table near window" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="brand">Brand / Model</label>
+                    <input type="text" id="brand" class="form-control" placeholder="e.g. Sony, Dell, Casio" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="color">Primary Color</label>
+                    <input type="text" id="color" class="form-control" placeholder="e.g. Matte Black, Navy Blue" />
+                  </div>
+                  <div class="form-group full">
+                    <label class="form-label" for="description">Detailed Description <span class="req">*</span></label>
+                    <textarea id="description" class="form-control" placeholder="Describe the item, contents, scratches, stickers, or circumstances when lost..." required></textarea>
+                  </div>
+                  <div class="form-group full">
+                    <label class="form-label" for="contact_info">Contact Information <span class="req">*</span></label>
+                    <input type="text" id="contact_info" class="form-control" placeholder="Email or phone number for contact" required />
+                  </div>
+                  <div class="form-group full">
+                    <label class="form-label">Item Photograph (Optional, Max 5MB – JPG/PNG/WebP/GIF)</label>
+                    <div class="dropzone" id="photo-dropzone">
+                      <input type="file" id="photo" accept="image/jpeg,image/png,image/webp,image/gif" />
+                      <div id="dropzone-label">
+                        <strong>Click to upload a photo</strong> or drag &amp; drop here<br />
+                        <span class="text-xs text-muted">Validated via magic bytes &amp; SHA-256 stream checksum</span>
+                      </div>
+                      <img id="photo-preview" class="dropzone-preview hidden" alt="Preview" />
+                    </div>
+                  </div>
+                </div>
+                <div class="flex gap-1 mt-3">
+                  <button type="submit" id="submit-btn" class="btn btn-primary btn-lg">Submit Lost Report</button>
+                  <button type="button" id="check-matches-btn" class="btn btn-outline btn-lg">Check Possible Matches</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div style="display:grid;gap:18px;">
+            <div class="card">
+              <div class="card-header">
+                <h3>Possible Found Matches</h3>
+                <span class="badge badge-approved">SMART MATCH</span>
+              </div>
+              <div class="card-body" id="matches-panel">
+                <p class="text-sm text-muted">Start typing item details or click <strong>Check Possible Matches</strong> to see existing found items that may be yours.</p>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Duplicate Report Check</h3>
+                <span class="badge badge-pending">AUTO CHECK</span>
+              </div>
+              <div class="card-body" id="duplicates-panel">
+                <p class="text-sm text-muted">We automatically warn you if a very similar lost report already exists on CampusFind.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/pages/report-form.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Browse Items – CampusFind</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <div id="public-nav-slot"></div>
+  <main class="container" style="padding-top:34px;padding-bottom:60px;">
+    <div class="page-header">
+      <div>
+        <h1>Browse Lost &amp; Found Items</h1>
+        <p>Case-insensitive smart search powered by MongoDB metadata &amp; SQLite relational filters.</p>
+      </div>
+      <div class="flex gap-1 flex-wrap">
+        <a href="/report-lost.html" class="btn btn-outline">Report Lost</a>
+        <a href="/report-found.html" class="btn btn-primary">Report Found</a>
+      </div>
+    </div>
+
+    <form class="filter-bar" id="browse-filter-form">
+      <input type="text" id="filter-search" class="form-control" placeholder="Search item name, brand, code, location..." />
+      <select id="filter-type" class="form-control">
+        <option value="all">Lost &amp; Found</option>
+        <option value="found" selected>Found Items</option>
+        <option value="lost">Lost Items</option>
+      </select>
+      <select id="filter-category" class="form-control"><option value="">All Categories</option></select>
+      <select id="filter-location" class="form-control"><option value="">All Locations</option></select>
+      <select id="filter-status" class="form-control">
+        <option value="">All Statuses</option>
+        <option value="Found">Found</option>
+        <option value="Lost">Lost</option>
+        <option value="Claim Pending">Claim Pending</option>
+        <option value="Verified">Verified</option>
+        <option value="Recovered">Recovered</option>
+        <option value="Closed">Closed</option>
+      </select>
+      <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+
+    <div class="flex justify-between items-center flex-wrap gap-1 mb-2">
+      <div class="flex gap-1 items-center flex-wrap">
+        <input type="date" id="filter-date-from" class="form-control" style="width:auto;padding:7px 10px;font-size:0.84rem;" title="From Date" />
+        <span class="text-sm text-muted">to</span>
+        <input type="date" id="filter-date-to" class="form-control" style="width:auto;padding:7px 10px;font-size:0.84rem;" title="To Date" />
+        <button type="button" id="reset-filters-btn" class="btn btn-outline btn-sm">Reset Filters</button>
+      </div>
+      <div class="flex gap-1 items-center">
+        <span class="text-sm text-muted" id="results-meta">Loading...</span>
+        <select id="filter-sort" class="form-control" style="width:auto;padding:7px 10px;font-size:0.84rem;">
+          <option value="newest">Sort: Newest First</option>
+          <option value="oldest">Sort: Oldest First</option>
+          <option value="title_asc">Sort: Name (A–Z)</option>
+          <option value="title_desc">Sort: Name (Z–A)</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="items-grid" class="items-grid"></div>
+    <div id="pagination-bar" class="pagination"></div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/pages/browse.js"></script>
+</body>
+</html>

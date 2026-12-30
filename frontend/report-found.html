@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report Found Item – CampusFind</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body data-report-type="found">
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="app-main">
+      <header id="app-topbar" class="topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Report a Found Item</h1>
+            <p>Help reunite a fellow student or staff member with their belonging. Add a private verification question to prevent false claims.</p>
+          </div>
+          <a href="/browse.html" class="btn btn-outline">Browse Items</a>
+        </div>
+
+        <div class="grid-main-side">
+          <div class="card">
+            <div class="card-header">
+              <h3>Found Item Details</h3>
+              <span class="badge badge-found">FOUND REPORT</span>
+            </div>
+            <div class="card-body">
+              <div id="form-alert" class="hidden"></div>
+              <form id="report-form" enctype="multipart/form-data">
+                <div class="form-grid">
+                  <div class="form-group full">
+                    <label class="form-label" for="title">Item Name <span class="req">*</span></label>
+                    <input type="text" id="title" class="form-control" placeholder="e.g. Casio FX-991ES Plus Calculator" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="category_id">Category <span class="req">*</span></label>
+                    <select id="category_id" class="form-control" required></select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="location_id">Found Location <span class="req">*</span></label>
+                    <select id="location_id" class="form-control" required></select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="event_date">Date Found <span class="req">*</span></label>
+                    <input type="date" id="event_date" class="form-control" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="specific_spot">Exact Spot / Desk</label>
+                    <input type="text" id="specific_spot" class="form-control" placeholder="e.g. Lab 204 desk row 3" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="brand">Brand / Model</label>
+                    <input type="text" id="brand" class="form-control" placeholder="e.g. Casio, Dell, Milton" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="color">Primary Color</label>
+                    <input type="text" id="color" class="form-control" placeholder="e.g. Silver &amp; Black" />
+                  </div>
+                  <div class="form-group full">
+                    <label class="form-label" for="description">Public Description <span class="req">*</span></label>
+                    <textarea id="description" class="form-control" placeholder="Describe the item without revealing secret identifying details..." required></textarea>
+                  </div>
+                  <div class="form-group full">
+                    <label class="form-label" for="verification_question">Secret Verification Question (for Claimants)</label>
+                    <input type="text" id="verification_question" class="form-control" placeholder="e.g. What sticker or initials are inside the lid?" />
+                    <span class="form-hint">Displayed to claimants when submitting a claim. Helps staff confirm the true owner.</span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="verification_answer">Expected Answer (Hidden from Public)</label>
+                    <input type="text" id="verification_answer" class="form-control" placeholder="Visible only to you, Staff &amp; Admin" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="hidden_identifying_marks">Hidden Identifying Marks</label>
+                    <input type="text" id="hidden_identifying_marks" class="form-control" placeholder="e.g. Small dent on rim" />
+                  </div>
+                  <div class="form-group full">
+                    <label class="form-label" for="contact_info">Contact Information <span class="req">*</span></label>
+                    <input type="text" id="contact_info" class="form-control" placeholder="Your campus email or security desk extension" required />
+                  </div>
+                  <div class="form-group full">
+                    <label class="form-label">Item Photograph (Optional, Max 5MB – JPG/PNG/WebP/GIF)</label>
+                    <div class="dropzone" id="photo-dropzone">
+                      <input type="file" id="photo" accept="image/jpeg,image/png,image/webp,image/gif" />
+                      <div id="dropzone-label">
+                        <strong>Click to upload a photo</strong> or drag &amp; drop here<br />
+                        <span class="text-xs text-muted">Processed asynchronously using Node.js streams &amp; Buffers</span>
+                      </div>
+                      <img id="photo-preview" class="dropzone-preview hidden" alt="Preview" />
+                    </div>
+                  </div>
+                </div>
+                <div class="flex gap-1 mt-3">
+                  <button type="submit" id="submit-btn" class="btn btn-accent btn-lg">Publish Found Report</button>
+                  <button type="button" id="check-matches-btn" class="btn btn-outline btn-lg">Check Lost Matches</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div style="display:grid;gap:18px;">
+            <div class="card">
+              <div class="card-header">
+                <h3>Possible Lost Matches</h3>
+                <span class="badge badge-approved">SMART MATCH</span>
+              </div>
+              <div class="card-body" id="matches-panel">
+                <p class="text-sm text-muted">We'll scan open lost reports to find owners who may have already reported this item missing.</p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h3>Duplicate Report Check</h3>
+                <span class="badge badge-pending">AUTO CHECK</span>
+              </div>
+              <div class="card-body" id="duplicates-panel">
+                <p class="text-sm text-muted">Avoids duplicate postings if another student already reported the same found item.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/pages/report-form.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Registration – CampusFind</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <section class="auth-side">
+      <div>
+        <a href="/" class="brand" style="color:#fff;">
+          <span class="brand-mark" style="background:rgba(255,255,255,0.16);box-shadow:none;">CF</span>
+          <span>CampusFind<small style="color:rgba(220,238,255,0.72);">Lost &amp; Found Portal</small></span>
+        </a>
+        <div style="margin-top:64px;">
+          <h1>Join CampusFind Today</h1>
+          <p>Register your student profile once to report lost or found belongings, upload photographs, receive automatic match alerts, and submit ownership claims.</p>
+          <div class="auth-bullets">
+            <div>📸 Upload item photographs with secure validation</div>
+            <div>🔍 Search across campus locations, categories &amp; dates</div>
+            <div>📜 Track claim verification status from submission to recovery</div>
+          </div>
+        </div>
+      </div>
+      <div style="font-size:0.82rem;color:rgba(220,238,255,0.68);">
+        © 2026 CampusFind • Safe &amp; Verified Campus Recovery
+      </div>
+    </section>
+
+    <main class="auth-form-wrap">
+      <div class="auth-card" style="max-width:520px;">
+        <h2>Create Student Account</h2>
+        <p class="subtitle">Register to start reporting and recovering items on campus.</p>
+
+        <div id="auth-alert" class="hidden"></div>
+
+        <form id="register-form" novalidate>
+          <div class="form-grid">
+            <div class="form-group full">
+              <label class="form-label" for="full_name">Full Name <span class="req">*</span></label>
+              <input type="text" id="full_name" class="form-control" placeholder="e.g. Aarav Sharma" required />
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="email">Campus Email <span class="req">*</span></label>
+              <input type="email" id="email" class="form-control" placeholder="name@campusfind.edu" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="student_or_staff_id">Roll / Student ID</label>
+              <input type="text" id="student_or_staff_id" class="form-control" placeholder="e.g. CS24B1099" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="department">Department</label>
+              <input type="text" id="department" class="form-control" placeholder="e.g. Computer Science" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="phone">Phone Number</label>
+              <input type="tel" id="phone" class="form-control" placeholder="+91 98765 43210" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="password">Password <span class="req">*</span></label>
+              <input type="password" id="password" class="form-control" placeholder="Min 6 chars, letter + number" required />
+            </div>
+          </div>
+          <button type="submit" id="register-submit" class="btn btn-primary w-full btn-lg mt-2">Create Account</button>
+        </form>
+
+        <p class="text-sm text-muted mt-2" style="text-align:center;">
+          Already have an account? <a href="/login.html" style="color:var(--accent-600);font-weight:600;">Sign in</a> ·
+          <a href="/" style="color:var(--navy-900);font-weight:600;">Back to Home</a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/pages/auth-pages.js"></script>
+</body>
+</html>

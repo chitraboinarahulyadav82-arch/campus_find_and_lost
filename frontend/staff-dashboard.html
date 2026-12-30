@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff Dashboard – CampusFind</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="app-main">
+      <header id="app-topbar" class="topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Staff Verification Desk</h1>
+            <p>Review ownership claims, verify secret answers, and update item recovery statuses.</p>
+          </div>
+          <div class="flex gap-1 flex-wrap">
+            <a href="/manage-claims.html" class="btn btn-primary">Verify Claims</a>
+            <a href="/manage-items.html" class="btn btn-outline">Manage Items</a>
+          </div>
+        </div>
+
+        <section class="kpi-grid" id="staff-kpis"></section>
+
+        <div class="grid-main-side">
+          <div class="card">
+            <div class="card-header">
+              <h3>Recent Ownership Claims</h3>
+              <a href="/manage-claims.html" class="btn btn-outline btn-sm">Open Queue</a>
+            </div>
+            <div class="card-body" id="staff-claims-box"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Recently Reported Items</h3>
+              <a href="/manage-items.html" class="btn btn-outline btn-sm">All Items</a>
+            </div>
+            <div class="card-body" id="staff-items-box"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/pages/staff-dashboard.js"></script>
+</body>
+</html>

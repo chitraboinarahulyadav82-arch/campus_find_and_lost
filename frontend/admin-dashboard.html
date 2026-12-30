@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard – CampusFind</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/admin-dashboard.css" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body class="admin-analytics">
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="app-main">
+      <header id="app-topbar" class="topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Administrator Analytics Dashboard</h1>
+            <p>Campus reports, recovery trends and system activity from MongoDB.</p>
+          </div>
+          <div class="flex gap-1 items-center flex-wrap">
+            <span class="health-chip" id="sqlite-health" title="SQLite is used only for legacy imports">SQLite: Checking</span>
+            <span class="health-chip" id="mongo-health">MongoDB: Checking</span>
+            <span class="sync-time" id="sync-time" aria-live="polite">Awaiting synchronization</span>
+            <button id="export-csv-btn" class="btn btn-outline btn-sm" type="button">Export Reports CSV</button>
+          </div>
+        </div>
+
+        <div id="dashboard-message" role="status" aria-live="polite"></div>
+        <section class="kpi-grid" id="admin-kpis" aria-label="Dashboard statistics"></section>
+
+        <div class="grid-2 mb-3">
+          <div class="card">
+            <div class="card-header"><h3>Monthly Lost / Found / Recovered Trend</h3></div>
+            <div class="card-body"><div class="chart-canvas-wrap"><canvas id="chart-monthly" role="img" aria-label="Monthly lost, found and recovered reports"></canvas></div></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3>Items by Recovery Status</h3></div>
+            <div class="card-body"><div class="chart-canvas-wrap"><canvas id="chart-status" role="img" aria-label="Items by recovery status"></canvas></div></div>
+          </div>
+        </div>
+
+        <div class="grid-2 mb-3">
+          <div class="card">
+            <div class="card-header"><h3>Reports by Category</h3></div>
+            <div class="card-body"><div class="chart-canvas-wrap"><canvas id="chart-category" role="img" aria-label="Reports by category"></canvas></div></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3>Top Campus Locations</h3></div>
+            <div class="card-body"><div class="chart-canvas-wrap"><canvas id="chart-location" role="img" aria-label="Reports by campus location"></canvas></div></div>
+          </div>
+        </div>
+
+        <div class="card mb-3">
+          <div class="card-header"><h3>Latest Reported Items</h3></div>
+          <div class="card-body" id="admin-recent-items"></div>
+        </div>
+        <div class="grid-2 mb-3">
+          <div class="card">
+            <div class="card-header"><h3>Manage Item Categories</h3></div>
+            <div class="card-body">
+              <form id="add-category-form" class="flex gap-1 mb-2">
+                <input type="text" id="new-cat-name" class="form-control" placeholder="New category name..." required />
+                <button type="submit" class="btn btn-primary btn-sm">Add</button>
+              </form>
+              <div id="categories-list"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h3>Manage Campus Locations</h3></div>
+            <div class="card-body">
+              <form id="add-location-form" class="flex gap-1 mb-2">
+                <input type="text" id="new-loc-name" class="form-control" placeholder="Location name..." required />
+                <input type="text" id="new-loc-building" class="form-control" placeholder="Building" />
+                <button type="submit" class="btn btn-primary btn-sm">Add</button>
+              </form>
+              <div id="locations-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Recent System Activity</h3>
+              <select id="activity-scope" class="form-control" aria-label="Filter activity" style="width:auto">
+                <option value="all">All activities</option>
+                <option value="item">Item activities</option>
+                <option value="user">User activities</option>
+                <option value="claim">Claim activities</option>
+                <option value="admin">Admin activities</option>
+              </select>
+            <a href="/activity-logs.html" class="btn btn-outline btn-sm">Full Audit Log</a>
+          </div>
+          <div class="card-body" id="admin-activity-box"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/vendor/chart.umd.min.js"></script>
+  <script src="/js/charts.js"></script>
+  <script src="/js/pages/admin-dashboard.js"></script>
+</body>
+</html>

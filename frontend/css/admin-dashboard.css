@@ -1,0 +1,75 @@
+.admin-analytics .page-header {
+  align-items: flex-start;
+  gap: 18px;
+}
+.admin-analytics .page-header > .flex {
+  justify-content: flex-end;
+  max-width: 520px;
+}
+.admin-analytics .sync-time {
+  color: var(--text-500);
+  font-size: .78rem;
+  white-space: nowrap;
+}
+.admin-analytics .card {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+.admin-analytics .card-header {
+  min-height: 56px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.admin-analytics .card-header h3 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+.admin-analytics .kpi-grid {
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 14px;
+}
+.admin-analytics .kpi-card { min-width: 0; }
+.admin-analytics .chart-canvas-wrap { height: 280px; min-width: 0; }
+.admin-analytics .chart-canvas-wrap canvas[hidden],
+.admin-analytics .chart-empty[hidden] { display: none; }
+.admin-analytics .chart-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--text-500);
+  font-size: .9rem;
+  background: var(--surface-alt);
+  border-radius: var(--radius-sm);
+}
+.admin-analytics #dashboard-message:not(:empty) {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+@media (max-width: 900px) {
+  .admin-analytics .page-header { flex-direction: column; }
+  .admin-analytics .page-header > .flex { justify-content: flex-start; }
+}
+@media (max-width: 560px) {
+  .admin-analytics .topbar {
+    height: auto;
+    min-height: 60px;
+    padding: 10px 16px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .admin-analytics .topbar-left { flex: 1 1 100%; }
+  .admin-analytics .topbar-right { gap: 10px; }
+  .admin-analytics .topbar-title { font-size: 1rem; }
+  .admin-analytics .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .admin-analytics .kpi-card { padding: 12px; flex-wrap: wrap; }
+  .admin-analytics .chart-canvas-wrap { height: 245px; }
+  .admin-analytics .card-body { padding: 14px; }
+  .admin-analytics .card-body form { flex-wrap: wrap; }
+  .admin-analytics .table-wrap .data-table { min-width: 540px; }
+}

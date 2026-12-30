@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Submit Ownership Claim – CampusFind</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="app-main">
+      <header id="app-topbar" class="topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Submit Ownership Claim</h1>
+            <p>Provide accurate identifying details and proof to help campus staff verify that this item belongs to you.</p>
+          </div>
+          <a href="/browse.html" class="btn btn-outline">Browse Found Items</a>
+        </div>
+
+        <div class="grid-main-side">
+          <div class="card">
+            <div class="card-header"><h3>Claim Verification Form</h3></div>
+            <div class="card-body">
+              <div id="claim-alert" class="hidden"></div>
+              <form id="claim-form" enctype="multipart/form-data">
+                <div class="form-group">
+                  <label class="form-label" for="report_id">Select Found Item <span class="req">*</span></label>
+                  <select id="report_id" class="form-control" required></select>
+                </div>
+
+                <div id="verification-question-box" class="alert alert-info hidden" style="flex-direction:column;">
+                  <strong>🛡️ Verification Question from Finder / Staff:</strong>
+                  <span id="verification-question-text"></span>
+                </div>
+
+                <div class="form-group" id="verification-answer-group">
+                  <label class="form-label" for="verification_answer">Your Answer to Verification Question</label>
+                  <input type="text" id="verification_answer" class="form-control" placeholder="Enter your answer here (reviewed privately by staff)" />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="ownership_explanation">Ownership Explanation <span class="req">*</span></label>
+                  <textarea id="ownership_explanation" class="form-control" placeholder="Explain when, where, and how you lost this item (min 15 characters)..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="identifying_details">Additional Identifying Details <span class="req">*</span></label>
+                  <textarea id="identifying_details" class="form-control" style="min-height:80px;" placeholder="Serial number, wallpaper, stickers, scratches, inside contents, etc." required></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Optional Proof Attachment (Receipt / Invoice / Photo / PDF, Max 5MB)</label>
+                  <div class="dropzone" id="proof-dropzone">
+                    <input type="file" id="proof" accept="image/jpeg,image/png,image/webp,image/gif,application/pdf" />
+                    <div id="proof-label">
+                      <strong>Click to attach proof document</strong><br />
+                      <span class="text-xs text-muted">Strictly private — accessible only to you, Staff &amp; Admin</span>
+                    </div>
+                  </div>
+                </div>
+
+                <button type="submit" id="claim-submit-btn" class="btn btn-primary btn-lg mt-1">Submit Ownership Claim</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="card" id="selected-item-preview">
+            <div class="card-header"><h3>Selected Item Summary</h3></div>
+            <div class="card-body">
+              <p class="text-sm text-muted">Select a found item from the dropdown to preview its details.</p>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/pages/submit-claim.js"></script>
+</body>
+</html>

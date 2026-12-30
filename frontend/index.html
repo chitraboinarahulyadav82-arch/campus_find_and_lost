@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusFind – Campus Lost &amp; Found Management System</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body style="display:flex;flex-direction:column;min-height:100vh;">
+  <div id="public-nav-slot"></div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-pill">✨ Smart Campus Recovery Platform • SQLite + MongoDB Powered</div>
+          <h1>Lost Something? Find It with <span>CampusFind.</span></h1>
+          <p class="hero-desc">
+            A centralized digital lost &amp; found portal built for students, campus staff, and administrators.
+            Report misplaced belongings, upload item photos, discover possible matches automatically, and
+            verify ownership through a secure recovery workflow.
+          </p>
+          <div class="hero-actions">
+            <a href="/report-lost.html" class="btn btn-accent btn-lg">Report Lost Item</a>
+            <a href="/report-found.html" class="btn btn-light btn-lg">Report Found Item</a>
+            <a href="/browse.html" class="btn btn-light btn-lg">Browse Found Items</a>
+          </div>
+          <div class="hero-highlights">
+            <span>✓ JWT &amp; bcrypt Secured</span>
+            <span>✓ Automated Match Suggestions</span>
+            <span>✓ Ownership Verification Questions</span>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <div class="hero-card-title">
+            <span>Live Campus Recovery Snapshot</span>
+            <span class="badge badge-approved">LIVE DB</span>
+          </div>
+          <div class="mini-stat-grid">
+            <div class="mini-stat">
+              <strong id="hero-total-items">—</strong>
+              <span>Total Reports</span>
+            </div>
+            <div class="mini-stat">
+              <strong id="hero-found-items">—</strong>
+              <span>Found Items</span>
+            </div>
+            <div class="mini-stat">
+              <strong id="hero-recovered-items">—</strong>
+              <span>Recovered</span>
+            </div>
+            <div class="mini-stat">
+              <strong id="hero-recovery-rate">—%</strong>
+              <span>Recovery Rate</span>
+            </div>
+          </div>
+          <div class="hero-feature-list">
+            <div>🔎 Smart case-insensitive search across MongoDB metadata</div>
+            <div>🧭 Predefined campus location tracking (Library, Labs, Cafeteria)</div>
+            <div>🛡️ Private verification answers hidden from public listings</div>
+            <div>📜 Complete item recovery timeline &amp; activity audit trail</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Recently Reported Items -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Fresh From Campus</div>
+            <h2>Recently Reported Items</h2>
+            <p>Browse the latest lost and found reports submitted across campus facilities.</p>
+          </div>
+          <a href="/browse.html" class="btn btn-outline">View All Items →</a>
+        </div>
+        <div id="recent-items-grid" class="items-grid"></div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section section-alt" id="how-it-works">
+      <div class="container">
+        <div class="section-header center">
+          <div class="section-eyebrow">Simple 4-Step Recovery</div>
+          <h2>How CampusFind Works</h2>
+          <p>Replace chaotic chat groups and physical notice boards with a transparent, verified process.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <h3>Report With Details</h3>
+            <p>Submit a lost or found report with category, campus location, date, photo, and an optional secret verification question.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <h3>Smart Match Detection</h3>
+            <p>Our matching engine checks keywords, category, location, and date to flag duplicate reports and suggest probable matches.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <h3>Submit &amp; Verify Claim</h3>
+            <p>Claimants answer hidden verification questions and optionally attach proof. Campus staff review and approve securely.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">04</div>
+            <h3>Recover &amp; Track Timeline</h3>
+            <p>Receive instant notifications, collect your item from the security desk, and view its complete recovery timeline.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Statistics Section -->
+    <section class="section" id="statistics">
+      <div class="container">
+        <div class="section-header center">
+          <div class="section-eyebrow">Powered By Real Database Records</div>
+          <h2>CampusFind Impact Statistics</h2>
+          <p>Aggregated live from SQLite relational tables and MongoDB search collections.</p>
+        </div>
+        <div class="stats-band">
+          <div class="stat-tile">
+            <div class="stat-value" id="stat-total-reports">0</div>
+            <div class="stat-label">Total Item Reports</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-value" id="stat-lost-items">0</div>
+            <div class="stat-label">Lost Reports Logged</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-value" id="stat-recovered-items">0</div>
+            <div class="stat-label">Items Returned Safely</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-value" id="stat-active-users">0</div>
+            <div class="stat-label">Registered Campus Users</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">CampusFind</div>
+          <p style="font-size:0.88rem;max-width:340px;">
+            Official college Campus Lost &amp; Found Management System built for Backend Development Fundamentals
+            using Node.js, Express, SQLite, MongoDB/Mongoose, JWT Auth, File Streams &amp; REST APIs.
+          </p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="/browse.html">Browse Found Items</a></li>
+            <li><a href="/report-lost.html">Report Lost Item</a></li>
+            <li><a href="/report-found.html">Report Found Item</a></li>
+            <li><a href="/register.html">Student Registration</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Portals</h4>
+          <ul>
+            <li><a href="/dashboard.html">Student Dashboard</a></li>
+            <li><a href="/staff-dashboard.html">Staff Verification Desk</a></li>
+            <li><a href="/admin-dashboard.html">Administrator Console</a></li>
+            <li><a href="/api/health" target="_blank">API Health Check</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Security Desk</h4>
+          <ul>
+            <li>Main Gate &amp; Reception</li>
+            <li>Mon–Sat • 8:30 AM – 6:30 PM</li>
+            <li>securitydesk@campusfind.edu</li>
+            <li>Ext. 101 / 204</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 CampusFind – Campus Lost &amp; Found Management System</span>
+        <span>Backend Development Fundamentals Academic Project</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/pages/landing.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login – CampusFind</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <section class="auth-side">
+      <div>
+        <a href="/" class="brand" style="color:#fff;">
+          <span class="brand-mark" style="background:rgba(255,255,255,0.16);box-shadow:none;">CF</span>
+          <span>CampusFind<small style="color:rgba(220,238,255,0.72);">Lost &amp; Found Portal</small></span>
+        </a>
+        <div style="margin-top:64px;">
+          <h1>Welcome Back to CampusFind</h1>
+          <p>Sign in securely with JWT authentication to report items, check possible matches, verify ownership claims, or manage campus recovery operations.</p>
+          <div class="auth-bullets">
+            <div>🔐 Passwords protected with salted bcrypt hashing</div>
+            <div>🎭 Role-based access for Students, Staff, and Administrators</div>
+            <div>🔔 Instant notifications for matches, claims, and recoveries</div>
+          </div>
+        </div>
+      </div>
+      <div style="font-size:0.82rem;color:rgba(220,238,255,0.68);">
+        © 2026 CampusFind • Backend Development Fundamentals
+      </div>
+    </section>
+
+    <main class="auth-form-wrap">
+      <div class="auth-card">
+        <h2>Sign In</h2>
+        <p class="subtitle">Access your Student, Staff, or Administrator portal.</p>
+
+        <div id="auth-alert" class="hidden"></div>
+
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="email">Campus Email <span class="req">*</span></label>
+            <input type="email" id="email" class="form-control" placeholder="you@campusfind.edu" required autocomplete="email" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="password">Password <span class="req">*</span></label>
+            <input type="password" id="password" class="form-control" placeholder="Enter your password" required autocomplete="current-password" />
+          </div>
+          <button type="submit" id="login-submit" class="btn btn-primary w-full btn-lg mt-1">Sign In to CampusFind</button>
+        </form>
+
+        <div class="demo-creds">
+          <div class="demo-creds-title">Quick Demo Credentials (Password: Password123)</div>
+          <div class="demo-pills">
+            <button type="button" class="btn btn-outline btn-sm demo-fill" data-email="aarav.sharma@campusfind.edu">Student</button>
+            <button type="button" class="btn btn-outline btn-sm demo-fill" data-email="staff@campusfind.edu">Staff</button>
+            <button type="button" class="btn btn-outline btn-sm demo-fill" data-email="admin@campusfind.edu">Admin</button>
+          </div>
+        </div>
+
+        <p class="text-sm text-muted mt-2" style="text-align:center;">
+          New student? <a href="/register.html" style="color:var(--accent-600);font-weight:600;">Create an account</a> ·
+          <a href="/" style="color:var(--navy-900);font-weight:600;">Back to Home</a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/pages/auth-pages.js"></script>
+</body>
+</html>

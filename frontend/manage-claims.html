@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manage Claims – CampusFind</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="app-main">
+      <header id="app-topbar" class="topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Manage &amp; Verify Claims</h1>
+            <p>Compare claimant verification answers against hidden item details, inspect proof files, and approve or reject claims.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header flex-wrap gap-1">
+            <h3>Ownership Claim Queue</h3>
+            <div class="flex gap-1 flex-wrap">
+              <input type="text" id="claim-search" class="form-control" style="width:220px;padding:6px 10px;font-size:0.84rem;" placeholder="Search claim code, item..." />
+              <select id="claim-status-filter" class="form-control" style="width:auto;padding:6px 10px;font-size:0.84rem;">
+                <option value="all">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="Under Review">Under Review</option>
+                <option value="Approved">Approved</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </div>
+          </div>
+          <div class="card-body" id="claims-table-box"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/pages/manage-claims.js"></script>
+</body>
+</html>

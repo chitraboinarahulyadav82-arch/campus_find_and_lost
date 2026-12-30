@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Reports – CampusFind</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="app-main">
+      <header id="app-topbar" class="topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>My Reports</h1>
+            <p>View, edit, or delete eligible lost and found reports you have submitted.</p>
+          </div>
+          <div class="flex gap-1">
+            <a href="/report-lost.html" class="btn btn-primary">Report Lost</a>
+            <a href="/report-found.html" class="btn btn-accent">Report Found</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h3>Submitted Item Reports</h3>
+            <span class="text-sm text-muted" id="reports-count">—</span>
+          </div>
+          <div class="card-body" id="my-reports-container"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/pages/my-reports.js"></script>
+</body>
+</html>
